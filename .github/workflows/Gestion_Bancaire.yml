@@ -1,0 +1,40 @@
+name: Gestion Bancaire
+
+on:
+  push:             
+      branches: [ "main"]
+  pull_request:
+      branches: [ "main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Dire bonjour
+        run: echo "Bonjour depuis GitHub Actions !"
+
+      - name: Afficher des informations
+        run: |
+          echo "Dépôt : $GITHUB_REPOSITORY"
+          echo "Branche : $GITHUB_REF_NAME"
+          echo "Auteur : $GITHUB_ACTOR"
+          date
+
+      - name: Lister les fichiers
+        run: ls -la
+
+      - name: Test simple
+        run: |
+          resultat=$((2 + 2))
+          if [ "$resultat" -ne 4 ]; then
+            echo "Test échoué"
+            exit 1
+          fi
+          echo "Test réussi"
