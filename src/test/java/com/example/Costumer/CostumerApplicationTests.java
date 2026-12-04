@@ -30,18 +30,15 @@ class ClientServiceTest {
     private Client_service client_service;
 
     @Test
-    void retraitDiminueLeSolde() {
+    void retraitSoldeInsuffisantEstRefuse() {
         Client_entity client = new Client_entity();
         client.setSolde(1000f);
         when(client_repository.findByRib("RIB1")).thenReturn(Optional.of(client));
 
-        System.out.println("===== Solde avant : " + client.getSolde());
+        org.junit.jupiter.api.Assertions.assertThrows(
+                org.springframework.web.server.ResponseStatusException.class,
+                () -> transactions_service.retrait(3000f, "RIB1"));
 
-        transactions_service.retrait(3000f, "RIB1");
-
-        System.out.println("===== Solde apres : " + client.getSolde());
-
-        assertEquals(00f, client.getSolde(), 0.001f);
-        verify(client_repository).save(client);
-        
-    }}
+        assertEquals(1000f, client.getSolde(), 0.001f);
+    }
+}

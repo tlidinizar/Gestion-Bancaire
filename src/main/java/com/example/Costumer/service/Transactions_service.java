@@ -55,6 +55,10 @@ public class Transactions_service {
 
 	    Client_entity client_entity = client_repository.findByRib(rib)
 	            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rib introuvable"));
+	    
+	    if (client_entity.getSolde() < montant) {
+	        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Solde insuffisant");
+	    }
 
 	    client_entity.setSolde(client_entity.getSolde() - montant);
 	    client_repository.save(client_entity);
