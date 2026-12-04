@@ -16,7 +16,8 @@ public class Client_dto {
     private String rib;
     
     
-    
+
+
 
 	public Integer getId() {
 		return id;
@@ -49,6 +50,8 @@ public class Client_dto {
 	public void setRib(String rib) {
 		this.rib = rib;
 	}
+
+	
 
 	
 

@@ -104,6 +104,15 @@ public  class Client_service implements Client_interface {
 	 public List<Client_entity> getAllClients() {
 	        return client_repository.findAll();
 	    }
+
+
+	 public Object findByRib(String rib) {
+		// TODO Auto-generated method stub
+		return null;
+	 }
+
+
+	
 		
 		
 		

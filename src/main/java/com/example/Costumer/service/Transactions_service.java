@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.Costumer.dto.Client_dto;
 import com.example.Costumer.entity.Client_entity;
 import com.example.Costumer.entity.Transactions_entity;
 import com.example.Costumer.enums.Type_transaction;
@@ -111,6 +112,13 @@ public class Transactions_service {
 	    
 		
 
+	}
+
+
+
+	public String findByRib(String rib) {
+		// TODO Auto-generated method stub
+		return rib;
 	}	
 		
 

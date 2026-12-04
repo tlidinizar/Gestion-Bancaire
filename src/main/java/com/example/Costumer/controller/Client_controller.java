@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.Costumer.dto.AddClient_dto;
+import com.example.Costumer.dto.Client_dto;
 import com.example.Costumer.dto.ConextionClient_dto;
 import com.example.Costumer.dto.UpdateClient_dto;
 import com.example.Costumer.entity.Client_entity;
@@ -49,6 +50,8 @@ public class Client_controller {
 		return client_service.getAllClients();
 		
 	}
+	
+	
 	
 	
 	
